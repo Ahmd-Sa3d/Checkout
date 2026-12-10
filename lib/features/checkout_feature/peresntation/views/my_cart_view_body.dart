@@ -1,3 +1,7 @@
+import 'package:credit_card/core/utils/app_images.dart';
+import 'package:credit_card/features/checkout_feature/peresntation/views/widget/cart_details_widget.dart';
+import 'package:credit_card/features/checkout_feature/peresntation/views/widget/custom_payment_button.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyCartViewBody extends StatelessWidget {
@@ -5,10 +9,30 @@ class MyCartViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Column(
-children: [
-  
-],
-    ),);
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                    child: SvgPicture.asset(AppImages.cartSvg),
+                  ),
+                ),
+                SizedBox(height: 25),
+                CartDetailsWidget(),
+                SizedBox(height: 16,),
+                CustomPaymentButton(title: "Complete Payment"),
+                SizedBox(height: 12,)
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
+
