@@ -1,4 +1,4 @@
-import 'package:credit_card/features/checkout_feature/peresntation/views/my_cart_view.dart';
+import 'package:credit_card/core/services/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -10,6 +10,9 @@ class CreditCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: MyCartView(),debugShowCheckedModeBanner: false,);
+    return MaterialApp.router(
+      routerConfig: AppRouter.routers,
+      debugShowCheckedModeBanner: false,
+    );
   }
 }

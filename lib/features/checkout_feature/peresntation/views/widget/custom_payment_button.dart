@@ -3,9 +3,9 @@ import 'package:credit_card/core/utils/app_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CustomPaymentButton extends StatelessWidget {
-  const CustomPaymentButton({super.key, required this.title});
+  const CustomPaymentButton({super.key, required this.title, required this.onTap});
   final String title;
-
+  final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -16,7 +16,7 @@ class CustomPaymentButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
       ),
       child: TextButton(
-        onPressed: () {},
+        onPressed: onTap,
         child: Text(
           title,
           style: AppStyles.inter22Medium.copyWith(color: AppColor.black),
