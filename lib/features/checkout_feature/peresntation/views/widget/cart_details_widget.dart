@@ -1,6 +1,6 @@
 import 'package:credit_card/core/utils/app_styles.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/custom_cart_details.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class CartDetailsWidget extends StatelessWidget {
   const CartDetailsWidget({

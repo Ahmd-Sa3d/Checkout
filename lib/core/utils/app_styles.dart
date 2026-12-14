@@ -1,5 +1,5 @@
 import 'package:google_fonts/google_fonts.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 abstract class AppStyles {
   static TextStyle inter20Medium = GoogleFonts.inter(

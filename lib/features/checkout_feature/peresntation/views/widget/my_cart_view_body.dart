@@ -4,7 +4,7 @@ import 'package:credit_card/features/checkout_feature/peresntation/views/widget/
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/custom_payment_button.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class MyCartViewBody extends StatelessWidget {
   const MyCartViewBody({super.key});

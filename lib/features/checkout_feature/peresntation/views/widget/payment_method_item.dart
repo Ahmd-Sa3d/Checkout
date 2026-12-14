@@ -1,6 +1,6 @@
-import 'package:credit_card/features/checkout_feature/peresntation/views/active_payment_method_list_item.dart';
-import 'package:credit_card/features/checkout_feature/peresntation/views/inactive_payment_method_list_item.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:credit_card/core/utils/app_color.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:flutter/material.dart';
 
 class PaymentMethodItem extends StatelessWidget {
   const PaymentMethodItem({
@@ -18,9 +18,30 @@ class PaymentMethodItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: isActive
-          ? ActivePaymentMethodListItem(image: image)
-          : InactivePaymentMethodListItem(image: image),
+      child: AnimatedContainer(
+        curve: Curves.bounceIn,
+        duration: const Duration(milliseconds: 150),
+        height: 70,
+        width: 100,
+        decoration: BoxDecoration(
+          boxShadow: isActive
+              ? [
+                   BoxShadow(
+                    blurStyle: BlurStyle.outer,
+                    color: AppColor.green,
+                    blurRadius: 1.2,
+                    offset: Offset.zero,
+                  ),
+                ]
+              : [],
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: isActive ? AppColor.green : AppColor.gray,
+            width: 2.5,
+          ),
+        ),
+        child: Center(child: SvgPicture.asset(image, fit: BoxFit.scaleDown)),
+      ),
     );
   }
 }

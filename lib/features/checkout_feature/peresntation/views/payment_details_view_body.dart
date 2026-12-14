@@ -1,5 +1,6 @@
-import 'package:credit_card/features/checkout_feature/peresntation/views/payment_method_list_view.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:credit_card/features/checkout_feature/peresntation/views/widget/custom_credit_card_widget.dart';
+import 'package:credit_card/features/checkout_feature/peresntation/views/widget/payment_method_list_view.dart';
+import 'package:flutter/material.dart';
 
 class PaymentDetailsViewBody extends StatelessWidget {
   const PaymentDetailsViewBody({super.key});
@@ -7,14 +8,17 @@ class PaymentDetailsViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0,vertical: 5),
-      child: Column(
-        children: [
-          PaymentMethodListView()
-
+      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 5),
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: PaymentMethodListView(),
+          ),
+          SliverToBoxAdapter(
+            child: CustomCreditCardWidget(),
+          ),
         ],
       ),
     );
   }
 }
-

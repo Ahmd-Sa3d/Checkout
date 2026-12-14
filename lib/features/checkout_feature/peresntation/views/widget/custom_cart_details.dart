@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class CustomCartDetails extends StatelessWidget {
   const CustomCartDetails({super.key, required this.title, required this.cost, required this.style});

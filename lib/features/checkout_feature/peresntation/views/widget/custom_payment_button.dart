@@ -1,6 +1,6 @@
 import 'package:credit_card/core/utils/app_color.dart';
 import 'package:credit_card/core/utils/app_styles.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class CustomPaymentButton extends StatelessWidget {
   const CustomPaymentButton({super.key, required this.title, required this.onTap});
