@@ -22,7 +22,7 @@ class PaymentMethodItem extends StatelessWidget {
         curve: Curves.bounceIn,
         duration: const Duration(milliseconds: 150),
         height: 70,
-        width: 100,
+        width: 110,
         decoration: BoxDecoration(
           boxShadow: isActive
               ? [

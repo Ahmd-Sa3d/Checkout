@@ -28,7 +28,7 @@ class _PaymentMethodListViewState extends State<PaymentMethodListView> {
         itemBuilder: (context, index) {
           return Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: 20.0,
+              horizontal: 15.0,
               vertical: 1.0,
             ),
             child: PaymentMethodItem(
