@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_credit_card/flutter_credit_card.dart';
 
 class CustomCreditCardWidget extends StatefulWidget {
-  const CustomCreditCardWidget({super.key});
+  const CustomCreditCardWidget({super.key, required this._autoValidateMode, required this.formKey});
+  final AutovalidateMode _autoValidateMode;
+  final GlobalKey<FormState> formKey;
 
   @override
   State<CustomCreditCardWidget> createState() => _CustomCreditCardWidgetState();
 }
 
+
 class _CustomCreditCardWidgetState extends State<CustomCreditCardWidget> {
   CreditCardModel creditCardModel = CreditCardModel('', '', '', '', false);
-
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +29,8 @@ class _CustomCreditCardWidgetState extends State<CustomCreditCardWidget> {
           onCreditCardWidgetChange: (CreditCardBrand brand) {},
         ),
         CreditCardForm(
-          formKey: formKey,
+          autovalidateMode: widget._autoValidateMode,
+          formKey: widget.formKey,
           cardNumber: creditCardModel.cardNumber,
           expiryDate: creditCardModel.expiryDate,
           cardHolderName: creditCardModel.cardHolderName,
@@ -43,4 +45,3 @@ class _CustomCreditCardWidgetState extends State<CustomCreditCardWidget> {
     );
   }
 }
-
