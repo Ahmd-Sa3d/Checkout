@@ -10,14 +10,14 @@ class CartDetailsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(children: [
-      CustomCartDetails(title: 'Order Subtotal', cost: '42.97', style: AppStyles.inter20Medium,),
-      CustomCartDetails(title: 'Discount', cost: '0', style: AppStyles.inter20Medium,),
-      CustomCartDetails(title: 'Order Subtotal', cost: '8', style: AppStyles.inter20Medium,),
+      CustomCartDetails(title: 'Order Subtotal', cost: '42.97', defaultStyle: AppStyles.inter20Medium,),
+      CustomCartDetails(title: 'Discount', cost: '0', defaultStyle: AppStyles.inter20Medium,),
+      CustomCartDetails(title: 'Order Subtotal', cost: '8', defaultStyle: AppStyles.inter20Medium,),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 35.0),
         child: Divider(thickness: 3,),
       ),
-      CustomCartDetails(title: 'Total', cost: '50.97', style: AppStyles.inter24SemiBold,),
+      CustomCartDetails(title: 'Total', cost: '50.97', defaultStyle: AppStyles.inter24SemiBold,),
     ],);
   }
 }

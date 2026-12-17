@@ -5,6 +5,10 @@ abstract class AppStyles {
   static TextStyle inter20Medium = GoogleFonts.inter(
     textStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
   );
+
+  static TextStyle inter18Regular = GoogleFonts.inter(
+    textStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
+  );
   static TextStyle inter24SemiBold = GoogleFonts.inter(
     textStyle: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
   );

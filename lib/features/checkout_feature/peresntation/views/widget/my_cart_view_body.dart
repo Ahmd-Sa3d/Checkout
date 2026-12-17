@@ -30,7 +30,7 @@ class MyCartViewBody extends StatelessWidget {
                 CustomPaymentButton(
                   title: "Complete Payment",
                   onTap: () {
-                    context.push(AppRouter.paymentDetailsView);
+                    context.push(AppRouter.successfulPaymentView);
                   },
                 ),
                 SizedBox(height: 12),

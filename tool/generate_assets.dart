@@ -1,6 +1,10 @@
+// ignore_for_file: unused_local_variable
+
 import 'dart:async';
 import 'dart:io';
 
+///dart run tool/generate_assets.dart
+///dart run tool/generate_assets.dart --watch
 void main(List<String> args) {
   generateAll();
 
@@ -36,11 +40,11 @@ void _generateClassFile({
   final dir = Directory(dirPath);
   final files = dir.existsSync()
       ? (dir
-            .listSync(recursive: true)
-            .whereType<File>()
-            .where((f) => !_isHidden(f))
-            .toList()
-          ..sort((a, b) => a.path.compareTo(b.path)))
+      .listSync(recursive: true)
+      .whereType<File>()
+      .where((f) => !_isHidden(f))
+      .toList()
+    ..sort((a, b) => a.path.compareTo(b.path)))
       : <File>[];
 
   final entries = files.map((file) {

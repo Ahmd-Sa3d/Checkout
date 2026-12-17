@@ -1,9 +1,9 @@
-import 'dart:developer';
-
+import 'package:credit_card/core/services/go_router.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/custom_credit_card_widget.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/custom_payment_button.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/payment_method_list_view.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class PaymentDetailsViewBody extends StatefulWidget {
   const PaymentDetailsViewBody({super.key});
@@ -34,6 +34,7 @@ class _PaymentDetailsViewBodyState extends State<PaymentDetailsViewBody> {
                 child: CustomPaymentButton(title: 'Payment', onTap: () {
                   if(formKey.currentState!.validate()){
                     formKey.currentState!.save();
+                    context.go(AppRouter.successfulPaymentView);
                   }else{
                     _autoValidateMode = AutovalidateMode.always;
                     setState(() {});
