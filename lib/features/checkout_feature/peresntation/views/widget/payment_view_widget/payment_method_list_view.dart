@@ -1,5 +1,5 @@
 import 'package:credit_card/core/utils/app_icons.dart';
-import 'package:credit_card/features/checkout_feature/peresntation/views/widget/payment_method_item.dart';
+import 'package:credit_card/features/checkout_feature/peresntation/views/widget/payment_view_widget/payment_method_item.dart';
 import 'package:flutter/material.dart';
 
 class PaymentMethodListView extends StatefulWidget {

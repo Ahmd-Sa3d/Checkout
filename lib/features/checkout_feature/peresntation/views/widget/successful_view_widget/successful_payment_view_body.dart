@@ -1,9 +1,9 @@
 import 'package:credit_card/core/utils/app_color.dart';
 import 'package:credit_card/core/utils/app_icons.dart';
 import 'package:credit_card/core/utils/app_styles.dart';
-import 'package:credit_card/features/checkout_feature/peresntation/views/widget/success_view_decoration.dart';
+import 'package:credit_card/features/checkout_feature/peresntation/views/widget/successful_view_widget/success_view_decoration.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views/success_view_details.dart';
-import 'package:credit_card/features/checkout_feature/peresntation/views/widget/type_of_success_card.dart';
+import 'package:credit_card/features/checkout_feature/peresntation/views/widget/successful_view_widget/type_of_success_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 

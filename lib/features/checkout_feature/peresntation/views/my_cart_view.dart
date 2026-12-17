@@ -1,5 +1,5 @@
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/custom_app_bar.dart';
-import 'package:credit_card/features/checkout_feature/peresntation/views/widget/my_cart_view_body.dart';
+import 'package:credit_card/features/checkout_feature/peresntation/views/widget/cart_view_widget/my_cart_view_body.dart';
 import 'package:flutter/material.dart';
 
 class MyCartView extends StatelessWidget {
