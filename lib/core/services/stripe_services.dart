@@ -11,7 +11,6 @@ class StripeServices {
       url: url,
       token: ApiKeys.stripePublishableKey,
       body: paymentInputModel.toJson(),
-      contentType: '',
     );
     var paymentIntentModel = PaymentModel.fromJson(response.data);
     return paymentIntentModel;
