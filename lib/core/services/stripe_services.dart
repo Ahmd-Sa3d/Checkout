@@ -6,7 +6,7 @@ import 'package:credit_card/features/checkout_feature/data/model/payment_model.d
 class StripeServices {
   final ApiServices apiServices = ApiServices();
   final String url = 'https://api.stripe.com/v1/payment_intents';
-  Future<PaymentModel> paymentModel(PaymentInputModel paymentInputModel) async {
+  Future<PaymentModel> paymentIntentModel(PaymentInputModel paymentInputModel) async {
     var response = await apiServices.post(
       url: url,
       token: ApiKeys.stripePublishableKey,
