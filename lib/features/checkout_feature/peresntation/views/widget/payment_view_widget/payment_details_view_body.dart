@@ -56,3 +56,4 @@ class _PaymentDetailsViewBodyState extends State<PaymentDetailsViewBody> {
     );
   }
 }
+

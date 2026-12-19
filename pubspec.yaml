@@ -43,6 +43,8 @@ dependencies:
   flutter_credit_card: ^4.1.0
   font_awesome_flutter: ^11.0.0
   modal_bottom_sheet: ^3.0.0
+  flutter_stripe: ^16.0.0
+  dio: ^5.11.1
 
 
 
