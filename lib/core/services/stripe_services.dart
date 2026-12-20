@@ -7,7 +7,10 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 class StripeServices {
   final ApiServices apiServices = ApiServices();
   final String url = 'https://api.stripe.com/v1/payment_intents';
-  Future<PaymentModel> paymentIntentModel(
+
+
+
+  Future<PaymentModel> createPaymentIntent(
     PaymentInputModel paymentInputModel,
   ) async {
     var response = await apiServices.post(
@@ -18,6 +21,7 @@ class StripeServices {
     var paymentIntentModel = PaymentModel.fromJson(response.data);
     return paymentIntentModel;
   }
+
 
   Future initPaymentSheet({required String setupIntentClientSecret}) async {
     var response = await Stripe.instance.initPaymentSheet(
@@ -31,5 +35,11 @@ class StripeServices {
 
   Future displayPaymentSheet() async {
     Stripe.instance.presentPaymentSheet();
+  }
+
+  Future makePayment({required PaymentInputModel paymentIntentInputModel})async{
+  var paymentIntentModel = await createPaymentIntent(paymentIntentInputModel);
+  await initPaymentSheet(setupIntentClientSecret: paymentIntentModel.clientSecret!);
+  await displayPaymentSheet();
   }
 }
