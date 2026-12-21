@@ -15,7 +15,7 @@ class NetworkFailure extends Failures {
 }
 
 class ServerFailure extends Failures {
-  ServerFailure(super.message);
+  ServerFailure(super.message,);
 
   factory ServerFailure.fromDioException(DioException dio) {
     switch (dio.type) {
