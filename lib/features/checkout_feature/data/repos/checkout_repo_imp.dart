@@ -8,9 +8,9 @@ class CheckoutRepoImp extends CheckoutRepo {
   @override
   Future<Either<Failures, void>> makeUpPayment({
     required PaymentInputModel paymentInputModel,
+    required StripeServices stripeServices,
   }) async {
     try {
-      final StripeServices stripeServices = StripeServices();
       await stripeServices.makePayment(
         paymentIntentInputModel: paymentInputModel,
       );
