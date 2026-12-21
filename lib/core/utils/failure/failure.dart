@@ -3,57 +3,61 @@ import 'package:dio/dio.dart';
 abstract class Failures {
   final String message;
 
-  Failures(this.message);
+  Failures({required this.message});
 }
 
 class CacheFailure extends Failures {
-  CacheFailure(super.message);
+  CacheFailure({required super.message});
 }
 
 class NetworkFailure extends Failures {
-  NetworkFailure(super.message);
+  NetworkFailure({required super.message});
 }
 
 class ServerFailure extends Failures {
-  ServerFailure(super.message,);
+  ServerFailure({required super.message});
 
   factory ServerFailure.fromDioException(DioException dio) {
     switch (dio.type) {
       case DioExceptionType.connectionTimeout:
-        return ServerFailure('Connection Timeout');
+        return ServerFailure(message: 'Connection Timeout');
       case DioExceptionType.sendTimeout:
-        return ServerFailure('Send Timeout');
+        return ServerFailure(message: 'Send Timeout');
       case DioExceptionType.receiveTimeout:
-        return ServerFailure('Receive Timeout');
+        return ServerFailure(message: 'Receive Timeout');
       case DioExceptionType.badCertificate:
-        return ServerFailure('Bad Certificate');
+        return ServerFailure(message: 'Bad Certificate');
       case DioExceptionType.badResponse:
         return ServerFailure.fromResponse(
           dio.response!.statusCode!,
           dio.response!.data,
         );
       case DioExceptionType.cancel:
-        return ServerFailure('Request Cancelled');
+        return ServerFailure(message: 'Request Cancelled');
       case DioExceptionType.connectionError:
-        return ServerFailure('Connection Error');
+        return ServerFailure(message: 'Connection Error');
       case DioExceptionType.unknown:
-        return ServerFailure('Unknown Error');
+        return ServerFailure(message: 'Unknown Error');
       case DioExceptionType.transformTimeout:
-        return ServerFailure('Transform Timeout');
+        return ServerFailure(message: 'Transform Timeout');
     }
   }
 
   factory ServerFailure.fromResponse(int statusCode, dynamic response) {
     if (statusCode == 404) {
-      return ServerFailure('Your Request was not found please try again later');
+      return ServerFailure(
+        message: 'Your Request was not found please try again later',
+      );
     } else if (statusCode == 500) {
       return ServerFailure(
-        'There is an error in the server please try again later',
+        message: 'There is an error in the server please try again later',
       );
     } else if (statusCode == 401 || statusCode == 400 || statusCode == 403) {
-      return ServerFailure(response['error']['message']);
+      return ServerFailure(message: response['error']['message']);
     } else {
-      return ServerFailure('There are some errors please try again later');
+      return ServerFailure(
+        message: 'There are some errors please try again later',
+      );
     }
   }
 }

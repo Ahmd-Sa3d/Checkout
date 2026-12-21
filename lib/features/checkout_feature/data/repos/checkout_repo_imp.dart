@@ -15,8 +15,9 @@ class CheckoutRepoImp extends CheckoutRepo {
         paymentIntentInputModel: paymentInputModel,
       );
       return right(null);
-    } on Exception catch (e) {
-      return left(ServerFailure(e.toString()));
+    }catch (e) {
+      return left(ServerFailure(message:
+      e.toString()));
     }
   }
 }
