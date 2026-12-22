@@ -8,12 +8,12 @@ part 'stripe_state.dart';
 class StripeCubit extends Cubit<StripeState> {
   StripeCubit({required this.checkoutRepo}) : super(StripeInitial());
   final CheckoutRepo checkoutRepo;
-  Future makePayment({required PaymentInputModel paymentModel}) async {
+  Future makePayment({required PaymentInputModel paymentInputModel}) async {
     var data = await checkoutRepo.makeUpPayment(
-      paymentInputModel: paymentModel,
+      paymentInputModel: paymentInputModel,
       stripeServices: StripeServices(),
     );
-    data.fold(
+    return data.fold(
       (error) => emit(StripeError(errMessage: error.message)),
       (success) => emit(StripeSuccess()),
     );
