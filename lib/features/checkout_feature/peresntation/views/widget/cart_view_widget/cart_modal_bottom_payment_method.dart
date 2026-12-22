@@ -1,7 +1,10 @@
 import 'package:credit_card/core/services/go_router.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/payment_view_widget/custom_payment_button.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/payment_view_widget/payment_method_list_view.dart';
+import 'package:credit_card/features/checkout_feature/peresntation/views_model/stripe_cubit.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class CartViewModalPaymentMethod extends StatelessWidget {
@@ -16,10 +19,22 @@ class CartViewModalPaymentMethod extends StatelessWidget {
         children: [
           PaymentMethodListView(),
           SizedBox(height: 30),
-          CustomPaymentButton(
-            title: 'Pay',
-            onTap: () {
-              context.push(AppRouter.successfulPaymentView);
+          BlocConsumer<StripeCubit, StripeState>(
+            listener: (context, state) {
+
+            },
+            builder: (context, state) {
+              final isLoading = state is StripeLoading;
+              return AbsorbPointer(
+                absorbing: isLoading,
+                child: CustomPaymentButton(
+                  isLoading: isLoading,
+                  title: 'Pay',
+                  onTap: () {
+                    context.push(AppRouter.successfulPaymentView);
+                  },
+                ),
+              );
             },
           ),
         ],
@@ -27,4 +42,3 @@ class CartViewModalPaymentMethod extends StatelessWidget {
     );
   }
 }
-
