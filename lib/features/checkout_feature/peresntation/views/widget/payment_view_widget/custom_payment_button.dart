@@ -3,9 +3,15 @@ import 'package:credit_card/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomPaymentButton extends StatelessWidget {
-  const CustomPaymentButton({super.key, required this.title, required this.onTap});
+  const CustomPaymentButton({
+    super.key,
+    required this.title,
+    required this.onTap,
+    this.isLoading = false,
+  });
   final String title;
   final VoidCallback onTap;
+  final bool isLoading;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -17,10 +23,12 @@ class CustomPaymentButton extends StatelessWidget {
       ),
       child: TextButton(
         onPressed: onTap,
-        child: Text(
-          title,
-          style: AppStyles.inter22Medium.copyWith(color: AppColor.black),
-        ),
+        child: isLoading
+            ? const CircularProgressIndicator()
+            : Text(
+                title,
+                style: AppStyles.inter22Medium.copyWith(color: AppColor.black),
+              ),
       ),
     );
   }

@@ -1,7 +1,6 @@
 import 'package:credit_card/core/utils/app_images.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/cart_view_widget/cart_details_widget.dart';
-import 'package:credit_card/features/checkout_feature/peresntation/views/widget/cart_view_widget/cart_modal_bottom_payment_method.dart';
-import 'package:credit_card/features/checkout_feature/peresntation/views/widget/payment_view_widget/custom_payment_button.dart';
+import 'package:credit_card/features/checkout_feature/peresntation/views/widget/cart_view_widget/cubit_custom_payment_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -26,15 +25,7 @@ class MyCartViewBody extends StatelessWidget {
                 SizedBox(height: 25),
                 CartDetailsWidget(),
                 SizedBox(height: 16),
-                CustomPaymentButton(
-                  title: "Complete Payment",
-                  onTap: () {
-                    showModalBottomSheet(
-                      context: context,
-                      builder: (context) => CartViewModalPaymentMethod(),
-                    );
-                  },
-                ),
+                cubitCustomPaymentButton(context),
                 SizedBox(height: 12),
               ],
             ),
