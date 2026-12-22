@@ -1,7 +1,7 @@
 import 'package:credit_card/core/services/stripe_services.dart';
 import 'package:credit_card/core/utils/failure/failure.dart';
 import 'package:credit_card/features/checkout_feature/data/model/payment_input_model.dart';
-import 'package:credit_card/features/checkout_feature/data/repos/checkout_repo.dart';
+import 'package:credit_card/features/checkout_feature/domain/repos/checkout_repo.dart';
 import 'package:dartz/dartz.dart';
 
 class CheckoutRepoImp extends CheckoutRepo {
@@ -15,9 +15,8 @@ class CheckoutRepoImp extends CheckoutRepo {
         paymentIntentInputModel: paymentInputModel,
       );
       return right(null);
-    }catch (e) {
-      return left(ServerFailure(message:
-      e.toString()));
+    } catch (e) {
+      return left(ServerFailure(message: e.toString()));
     }
   }
 }
