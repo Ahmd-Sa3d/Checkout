@@ -15,7 +15,7 @@ class StripeCubit extends Cubit<StripeState> {
     );
     data.fold(
       (error) => emit(StripeError(errMessage: error.message)),
-      (r) => emit(StripeSuccess()),
+      (success) => emit(StripeSuccess()),
     );
   }
 }
