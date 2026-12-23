@@ -1,11 +1,29 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 
 abstract class Failures {
   final String message;
 
   Failures({required this.message});
 }
+class StripeFailure extends Failures {
+  StripeFailure({required super.message});
 
+  factory StripeFailure.fromStripeException(StripeException e) {
+    switch (e.error.code) {
+      case FailureCode.Canceled:
+        return StripeFailure(message: 'Payment was canceled');
+      case FailureCode.Timeout:
+        return StripeFailure(message: 'Payment timed out');
+      case FailureCode.Failed:
+      case FailureCode.Unknown:
+        return StripeFailure(
+          message:
+          e.error.localizedMessage ?? e.error.message ?? 'Payment failed',
+        );
+    }
+  }
+}
 class CacheFailure extends Failures {
   CacheFailure({required super.message});
 }
