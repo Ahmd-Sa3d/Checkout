@@ -6,11 +6,11 @@ class CustomPaymentButton extends StatelessWidget {
   const CustomPaymentButton({
     super.key,
     required this.title,
-    required this.onTap,
+     this.onTap,
     this.isLoading = false,
   });
   final String title;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final bool isLoading;
   @override
   Widget build(BuildContext context) {
