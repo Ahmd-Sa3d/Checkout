@@ -1,4 +1,5 @@
 import 'package:credit_card/core/services/go_router.dart';
+import 'package:credit_card/features/checkout_feature/data/model/payment_input_model.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/payment_view_widget/custom_payment_button.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/payment_view_widget/payment_method_list_view.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views_model/stripe_cubit.dart';
@@ -24,9 +25,9 @@ class CartViewModalPaymentMethod extends StatelessWidget {
                 context.pop();
                 context.push(AppRouter.successfulPaymentView);
               } else if (state is StripeError) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(state.errMessage)),
-                );
+                context.pop();
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(state.errMessage)));
               }
             },
             builder: (context, state) {
@@ -34,9 +35,16 @@ class CartViewModalPaymentMethod extends StatelessWidget {
               return AbsorbPointer(
                 absorbing: isLoading,
                 child: CustomPaymentButton(
+                  onTap: () {
+                    PaymentInputModel paymentInputModel = PaymentInputModel(
+                      amount: '1000',
+                      currency: 'usd',
+                    );
+                    BlocProvider.of<StripeCubit>(context)
+                        .makePayment(paymentInputModel: paymentInputModel);
+                  },
                   isLoading: isLoading,
                   title: 'Pay',
-
                 ),
               );
             },
