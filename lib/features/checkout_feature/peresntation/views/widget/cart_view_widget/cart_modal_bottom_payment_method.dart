@@ -21,7 +21,14 @@ class CartViewModalPaymentMethod extends StatelessWidget {
           SizedBox(height: 30),
           BlocConsumer<StripeCubit, StripeState>(
             listener: (context, state) {
-
+              if (state is StripeSuccess) {
+                context.pop();
+                context.push(AppRouter.successfulPaymentView);
+              } else if (state is StripeError) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(state.errMessage)),
+                );
+              }
             },
             builder: (context, state) {
               final isLoading = state is StripeLoading;
@@ -31,7 +38,7 @@ class CartViewModalPaymentMethod extends StatelessWidget {
                   isLoading: isLoading,
                   title: 'Pay',
                   onTap: () {
-                    context.push(AppRouter.successfulPaymentView);
+                    // TODO: Call context.read<StripeCubit>().makePayment(...)
                   },
                 ),
               );

@@ -9,6 +9,7 @@ class StripeCubit extends Cubit<StripeState> {
   StripeCubit({required this.checkoutRepo}) : super(StripeInitial());
   final CheckoutRepo checkoutRepo;
   Future makePayment({required PaymentInputModel paymentInputModel}) async {
+    emit(StripeLoading());
     var data = await checkoutRepo.makeUpPayment(
       paymentInputModel: paymentInputModel,
       stripeServices: StripeServices(),

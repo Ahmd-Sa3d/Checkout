@@ -8,5 +8,5 @@ final class StripeSuccess extends StripeState {}
 final class StripeError extends StripeState {
   final String errMessage;
 
-  new({required this.errMessage});
+  StripeError({required this.errMessage});
 }
