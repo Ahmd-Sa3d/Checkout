@@ -3,7 +3,6 @@ import 'package:credit_card/features/checkout_feature/peresntation/views/widget/
 import 'package:credit_card/features/checkout_feature/peresntation/views/widget/payment_view_widget/payment_method_list_view.dart';
 import 'package:credit_card/features/checkout_feature/peresntation/views_model/stripe_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -37,9 +36,7 @@ class CartViewModalPaymentMethod extends StatelessWidget {
                 child: CustomPaymentButton(
                   isLoading: isLoading,
                   title: 'Pay',
-                  onTap: () {
-                    // TODO: Call context.read<StripeCubit>().makePayment(...)
-                  },
+
                 ),
               );
             },
