@@ -4,6 +4,7 @@ import 'package:credit_card/features/checkout_feature/data/model/payment_input_m
 import 'package:credit_card/features/checkout_feature/domain/repos/checkout_repo.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 
 class CheckoutRepoImp extends CheckoutRepo {
   @override
@@ -19,6 +20,8 @@ class CheckoutRepoImp extends CheckoutRepo {
     } catch (e) {
       if (e is DioException) {
         return left(ServerFailure.fromDioException(e));
+      }else if(e is StripeException){
+        return left(StripeFailure.fromStripeException(e));
       }
       return left(ServerFailure(message: e.toString()));
     }

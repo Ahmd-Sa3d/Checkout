@@ -39,6 +39,7 @@ class CartViewModalPaymentMethod extends StatelessWidget {
                     PaymentInputModel paymentInputModel = PaymentInputModel(
                       amount: '1000',
                       currency: 'usd',
+                      customerId: 'cus_Vrlpt2YzJbZIqN',
                     );
                     BlocProvider.of<StripeCubit>(context)
                         .makePayment(paymentInputModel: paymentInputModel);
