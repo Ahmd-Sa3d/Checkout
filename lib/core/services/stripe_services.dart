@@ -1,5 +1,6 @@
 import 'package:credit_card/core/services/api_services.dart';
 import 'package:credit_card/core/utils/api_keys.dart';
+import 'package:credit_card/features/checkout_feature/data/model/ephemeral_key_model.dart';
 import 'package:credit_card/features/checkout_feature/data/model/payment_input_model.dart';
 import 'package:credit_card/features/checkout_feature/data/model/payment_model.dart';
 import 'package:dio/dio.dart';
@@ -44,5 +45,22 @@ class StripeServices {
       paymentIntentClientSecret: paymentIntentModel.clientSecret!,
     );
     await displayPaymentSheet();
+  }
+
+  Future<EphemeralKeyModel> createEphemeralKey({
+    required String customerId,
+  }) async {
+    var response = await apiServices.post(
+      url: url,
+      header: {
+        'Authorization': 'Bearer ${ApiKeys.stripSecretKey}',
+        'Stripe-Version': '2026-12-16.endive',
+      },
+      token: ApiKeys.stripSecretKey,
+      contentType: Headers.formUrlEncodedContentType,
+      body: {'customer': customerId},
+    );
+    var ephemeralKey = EphemeralKeyModel.fromJson(response.data);
+    return ephemeralKey;
   }
 }
