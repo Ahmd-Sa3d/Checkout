@@ -3,6 +3,7 @@ import 'package:credit_card/core/utils/api_keys.dart';
 import 'package:credit_card/features/checkout_feature/data/model/ephemeral_key_model.dart';
 import 'package:credit_card/features/checkout_feature/data/model/payment_input_model.dart';
 import 'package:credit_card/features/checkout_feature/data/model/payment_model.dart';
+import 'package:credit_card/features/checkout_feature/data/model/stripe_init_payment_model.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 
@@ -23,11 +24,15 @@ class StripeServices {
     return paymentIntentModel;
   }
 
-  Future initPaymentSheet({required String paymentIntentClientSecret}) async {
+  Future initPaymentSheet({
+    required StripeInitPaymentModel stripeInitPaymentModel,
+  }) async {
     var response = await Stripe.instance.initPaymentSheet(
       paymentSheetParameters: SetupPaymentSheetParameters(
+        customerId: stripeInitPaymentModel.customerId,
+        customerEphemeralKeySecret: stripeInitPaymentModel.ephemeralKey,
         merchantDisplayName: 'Ahmed',
-        paymentIntentClientSecret: paymentIntentClientSecret,
+        paymentIntentClientSecret: stripeInitPaymentModel.clientSecret,
       ),
     );
     return response;
@@ -41,9 +46,15 @@ class StripeServices {
     required PaymentInputModel paymentIntentInputModel,
   }) async {
     var paymentIntentModel = await createPaymentIntent(paymentIntentInputModel);
-    await initPaymentSheet(
-      paymentIntentClientSecret: paymentIntentModel.clientSecret!,
+    var ephemeralKeyModel = await createEphemeralKey(
+      customerId: paymentIntentInputModel.customerId,
     );
+    var stripeInitPaymentModel = StripeInitPaymentModel(
+      customerId: paymentIntentInputModel.customerId,
+      ephemeralKey: ephemeralKeyModel.secret!,
+      clientSecret: paymentIntentModel.clientSecret!,
+    );
+    await initPaymentSheet(stripeInitPaymentModel: stripeInitPaymentModel);
     await displayPaymentSheet();
   }
 
@@ -51,7 +62,7 @@ class StripeServices {
     required String customerId,
   }) async {
     var response = await apiServices.post(
-      url: url,
+      url: 'https://api.stripe.com/v1/ephemeral_keys',
       header: {
         'Authorization': 'Bearer ${ApiKeys.stripSecretKey}',
         'Stripe-Version': '2026-12-16.endive',

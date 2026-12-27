@@ -20,7 +20,7 @@ class CheckoutRepoImp extends CheckoutRepo {
     } catch (e) {
       if (e is DioException) {
         return left(ServerFailure.fromDioException(e));
-      }else if(e is StripeException){
+      } else if (e is StripeException) {
         return left(StripeFailure.fromStripeException(e));
       }
       return left(ServerFailure(message: e.toString()));

@@ -6,6 +6,7 @@ class ApiServices {
     required String url,
     required String token,
     required dynamic body,
+     Map<String,String>? header,
      String? contentType,
   }) async {
     var response = await dio.post(
@@ -13,7 +14,7 @@ class ApiServices {
       data: body,
       options: Options(
         contentType: contentType,
-        headers: {'Authorization': 'Bearer $token'},
+        headers: header ??{'Authorization': 'Bearer $token'},
       ),
     );
     return response;
